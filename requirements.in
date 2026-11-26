@@ -1,0 +1,9 @@
+
+aiobotocore
+botocore
+aioitertools     
+aiokatcp
+async_generator
+wrapt
+katsdpservices @ git+https://github.com/ska-sa/katsdpservices
+katsdptelstate[aio] @ git+https://github.com/ska-sa/katsdptelstate

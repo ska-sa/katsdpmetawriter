@@ -1,0 +1,8 @@
+
+coverage
+pytest
+pytest-asyncio
+pytest-cov
+pytest-mock
+
+katdal @ git+https://github.com/ska-sa/katdal

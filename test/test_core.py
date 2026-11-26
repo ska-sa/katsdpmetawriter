@@ -427,7 +427,7 @@ async def test_meta_write_full_single(device_client, device_server, mocker):
         assert await get_sensor(device_client, 'last-transfer-rate') is None
 
 
-async def test_meta_write_too_many(device_client, mocker, event_loop):
+async def test_meta_write_too_many(device_client, mocker):
     async def slow_write_rdb(*args, **kwargs):
         result = await orig_write_rdb(*args, **kwargs)
         await unblock_write.wait()
@@ -438,10 +438,11 @@ async def test_meta_write_too_many(device_client, mocker, event_loop):
     mocker.patch('katsdpmetawriter._write_rdb', slow_write_rdb)
     tasks = []
     # Start one more than the maximum number of concurrent writes
+    loop = asyncio.get_event_loop()
     for i in range(katsdpmetawriter.MAX_ASYNC_TASKS + 1):
         cbid = f'{CBID}{i}'
         tasks.append(
-            event_loop.create_task(device_client.request('write-meta', cbid, True, STREAM_NAME))
+            loop.create_task(device_client.request('write-meta', cbid, True, STREAM_NAME))
         )
     unblock_write.set()
     await asyncio.gather(*tasks[:-1])       # Initial MAX_ASYNC_TASKS all succeed
